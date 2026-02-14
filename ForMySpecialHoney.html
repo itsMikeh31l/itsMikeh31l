@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================
+   GLOBAL BACKGROUND
+========================= */
+body{
+ margin:0;
+ height:100vh;
+ overflow:hidden;
+ font-family:'Poppins',sans-serif;
+
+ background:
+ radial-gradient(circle at 15% 20%, #ffffff 0%, transparent 35%),
+ radial-gradient(circle at 85% 25%, #d9ecff 0%, transparent 40%),
+ radial-gradient(circle at 50% 80%, #eaf4ff 0%, transparent 40%),
+ linear-gradient(180deg,#eaf4ff,#ffffff);
+
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+/* dreamy glow blobs */
+body::before{
+ content:"";
+ position:fixed;
+ width:500px;
+ height:500px;
+ background:#cfe6ff;
+ filter:blur(120px);
+ opacity:.35;
+ top:-100px;
+ left:-100px;
+}
+body::after{
+ content:"";
+ position:fixed;
+ width:500px;
+ height:500px;
+ background:#b8d9ff;
+ filter:blur(140px);
+ opacity:.3;
+ bottom:-120px;
+ right:-120px;
+}
+
+/* =========================
+   FLOATING ELEMENTS
+========================= */
+.petal{
+ position:absolute;
+ color:#e6f2ff;
+ font-size:22px;
+ animation:fall linear infinite;
+ opacity:.9;
+}
+@keyframes fall{
+ from{transform:translateY(-10vh) rotate(0deg);}
+ to{transform:translateY(110vh) rotate(360deg);}
+}
+
+.sparkle{
+ position:absolute;
+ width:6px;height:6px;
+ background:white;
+ border-radius:50%;
+ box-shadow:0 0 10px white;
+ animation:twinkle 2.5s infinite;
+}
+@keyframes twinkle{
+ 0%,100%{opacity:0;}
+ 50%{opacity:1;}
+}
+
+.heart{
+ position:absolute;
+ color:#c7e2ff;
+ font-size:18px;
+ animation:float 9s linear infinite;
+ opacity:.7;
+}
+@keyframes float{
+ from{transform:translateY(100vh);}
+ to{transform:translateY(-10vh);}
+}
+
+/* =========================
+   PAGE SYSTEM
+========================= */
+.page{
+ position:absolute;
+ inset:0;
+ display:none;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ text-align:center;
+ backdrop-filter:blur(4px);
+}
+
+/* =========================
+   TITLES
+========================= */
+.title{
+ font-family:'Great Vibes',cursive;
+ font-size:72px;
+ color:#6aa9ff;
+ text-shadow:0 0 20px #d6ebff;
+ margin-bottom:30px;
+ animation:fadeIn 2s ease;
+}
+
+.letter-title{
+ font-family:'Great Vibes',cursive;
+ font-size:50px;
+ color:#6aa9ff;
+ text-shadow:0 0 15px #e0f0ff;
+}
+
+/* =========================
+   GLASS CARD
+========================= */
+.letter-container{
+ background:rgba(255,255,255,0.65);
+ backdrop-filter:blur(18px);
+ border:1px solid rgba(255,255,255,0.5);
+ padding:45px;
+ border-radius:25px;
+ max-width:720px;
+ width:90%;
+ box-shadow:
+ 0 10px 40px rgba(120,170,255,0.25),
+ inset 0 0 20px rgba(255,255,255,0.6);
+ animation:fadeInUp 1s ease;
+}
+
+/* =========================
+   TEXT
+========================= */
+.letter-box{
+ margin-top:20px;
+ font-size:18px;
+ line-height:1.7;
+ color:#3d5f85;
+ min-height:220px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.valentine-btn,
+.next-btn,
+.special-btn{
+ background:linear-gradient(145deg,#ffffff,#e8f3ff);
+ border:2px solid #cfe6ff;
+ color:#6aa9ff;
+ padding:18px 42px;
+ font-size:26px;
+ border-radius:60px;
+ font-family:'Great Vibes',cursive;
+ cursor:pointer;
+ margin-top:25px;
+
+ box-shadow:
+ 0 8px 25px rgba(140,190,255,0.35),
+ inset 0 0 10px rgba(255,255,255,0.8);
+
+ transition:.35s;
+}
+
+.valentine-btn:hover,
+.next-btn:hover,
+.special-btn:hover{
+ transform:scale(1.08);
+ box-shadow:
+ 0 10px 35px rgba(120,170,255,0.6),
+ 0 0 20px #cfe6ff;
+ background:linear-gradient(145deg,#f8fbff,#dcecff);
+}
+
+/* =========================
+   VIDEO
+========================= */
+.video-container video{
+ width:50%;
+ border-radius:18px;
+ box-shadow:
+ 0 0 40px rgba(140,190,255,0.5),
+ 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   BOUQUET IMAGE
+========================= */
+#bouquetPage img{
+ max-width:75%;
+ border-radius:20px;
+ box-shadow:
+ 0 0 40px rgba(160,200,255,0.6),
+ 0 10px 30px rgba(0,0,0,0.2);
+ transition:.4s;
+}
+#bouquetPage img:hover{
+ transform:scale(1.05) rotate(-1deg);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeIn{
+ from{opacity:0; transform:translateY(20px);}
+ to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeInUp{
+ from{opacity:0; transform:translateY(40px);}
+ to{opacity:1; transform:translateY(0);}
+}
+</style>
+
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+ <source src="onlyexception.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1: HOME -->
+<div id="homePage" class="page" style="display:flex;">
+ <div class="title">For You 💙</div>
+ <button class="valentine-btn" onclick="nextPage('letterPage')">Happy Valentine's Day Hon</button>
+</div>
+
+<!-- PAGE 2: LETTER -->
+<div id="letterPage" class="page">
+ <div class="letter-container">
+   <h1 class="letter-title">For You 💌</h1>
+   <div class="letter-box" id="typewriterText"></div>
+   <button class="next-btn" onclick="nextPage('videoPage')">Next ➤</button>
+ </div>
+</div>
+
+<!-- PAGE 3: VIDEO -->
+<div id="videoPage" class="page">
+ <div class="letter-container">
+   <h1 class="letter-title">A Little Surprise 🎥</h1>
+   <div class="video-container">
+     <video controls>
+       <source src="yourvideo.mov" type="video/mp4">
+     </video>
+   </div>
+   <button class="next-btn" onclick="nextPage('bouquetPage')">Next ➤</button>
+ </div>
+</div>
+
+<!-- PAGE 4: VIRTUAL BOUQUET -->
+<div id="bouquetPage" class="page">
+ <div class="letter-container">
+   <h1 class="letter-title">🌸 A Bouquet for You 🌸</h1>
+   <img src="bouquet.jpg" alt="Virtual Bouquet" style="max-width:80%; border-radius:20px;">
+   <button class="special-btn" onclick="alert('I hope this made you smile! 💙')">Special Surprise 💌</button>
+ </div>
+</div>
+
+<script>
+/* floating effects */
+for(let i=0;i<40;i++){
+ let p=document.createElement("div");
+ p.innerHTML="❀";
+ p.className="petal";
+ p.style.left=Math.random()*100+"vw";
+ p.style.animationDuration=(6+Math.random()*6)+"s";
+ document.body.appendChild(p);
+}
+
+for(let i=0;i<70;i++){
+ let s=document.createElement("div");
+ s.className="sparkle";
+ s.style.left=Math.random()*100+"vw";
+ s.style.top=Math.random()*100+"vh";
+ document.body.appendChild(s);
+}
+
+for(let i=0;i<30;i++){
+ let h=document.createElement("div");
+ h.innerHTML="❤";
+ h.className="heart";
+ h.style.left=Math.random()*100+"vw";
+ document.body.appendChild(h);
+}
+
+/* typewriter text */
+const letter = `Good Morning to my Beautiful and Awesome Wifey (my everything)!!! 💖 Happy Valentine’s Day, Hon! I’m really sorry I can’t give you chocolates and flowers today, but I hope this little thing I made shows even a tiny bit of how much I love you. Don’t worry, I’ll surely “bawi” soon, Hon.
+
+I just want to say that having you in my life has been the best thing ever. I don’t regret a single moment with you—you’re truly my missing piece, Hon. You make my life brighter, my days happier, and my heart fuller. Thank you for being the first person who’s ever scared of losing me. That really touched me deeply, Hon. It makes me realize how lucky I am to have someone who cares about me as much as I care about you.
+
+I hope, and I really hope, that we will face all the challenges that come our way together. Life won’t always be easy, and I know there will be times when things get overwhelming, especially with your academics or when you feel tired. But please, don’t give up, Hon. You are stronger than you think, and I’ll always be here to support you no matter what. And about your health—please never say you want to die. I can’t imagine my life without you, Hon. I’m really scared of losing you.
+
+I also want to thank you for bringing out the best in me. Because of you, my childish side comes out, I laugh more, and I feel happier than ever. You make even the small, ordinary moments feel special and full of love. I hope we can make so many more memories together—laughing, dreaming, and supporting each other every step of the way.
+
+Hon, you are my heart, my joy, and my home. I love you more than words can ever truly express, and I can’t wait to spend more days, months, and years loving you, learning with you, and growing with you. Happy Valentine’s Day, Hon. You really are my everything, and I’ll do my best to always make you feel loved, safe, and cherished. 💖`;
+
+let i=0;
+function typeWriter(){
+ if(i<letter.length){
+  document.getElementById("typewriterText").innerHTML += letter.charAt(i);
+  i++;
+  setTimeout(typeWriter,35);
+ }
+}
+
+/* page navigation */
+function nextPage(pageId){
+ // hide all pages
+ document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+ // show target page
+ document.getElementById(pageId).style.display='flex';
+
+ // special: if entering letterPage, start typewriter & music
+ if(pageId==='letterPage'){
+    i=0;
+    document.getElementById("typewriterText").innerHTML="";
+    typeWriter();
+    document.getElementById("bgMusic").play();
+ }
+ if(pageId==='videoPage'){
+   document.getElementById("bgMusic").pause();
+}
+
+}
+</script>
+
+</body>
+</html>
